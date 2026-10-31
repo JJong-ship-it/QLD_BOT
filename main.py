@@ -1,5 +1,6 @@
 import os
 import json
+import datetime
 import requests
 import yfinance as yf
 import pandas as pd
@@ -53,10 +54,12 @@ def main():
     state = load_state()
 
     print(">> QQQ 데이터 다운로드 중...")
-    # 실제 시장 종가(Unadjusted) 반영 옵션 적용
+    # Yahoo 서버 캐시 우회: 200일선 계산을 위한 약 600일 전부터 최신 마감봉까지 강제 호출
+    start_date = (datetime.datetime.today() - datetime.timedelta(days=600)).strftime("%Y-%m-%d")
+    
     qqq = yf.download(
         "QQQ", 
-        period="18mo", 
+        start=start_date, 
         interval="1d", 
         auto_adjust=False, 
         actions=False, 
@@ -123,7 +126,7 @@ def main():
         overheated = True
         state["overheated"] = True
 
-    # 2. 포지션별 로직 판정
+    # 2. 포지션별 로직 판정 (검증된 오리지널 3안: MA20 < MA200 탈출 + SMC 과열 조기 익절)
     if current_pos == "HOLDING":
         exit_bear = ma20 < ma200
         exit_smc = overheated and (close_p <= ma20) and (close_p < eq_val)
