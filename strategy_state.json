@@ -1,7 +1,7 @@
 {
-    "position": "HOLDING",
-    "entry_date": "2026-09-08",
-    "entry_price": 718.3599853515625,
-    "cooldown_counter": 0,
+    "position": "CASH",
+    "entry_date": null,
+    "entry_price": 0.0,
+    "cooldown_counter": 15,
     "overheated": false
 }
