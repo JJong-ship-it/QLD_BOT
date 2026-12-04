@@ -2,6 +2,6 @@
     "position": "CASH",
     "entry_date": null,
     "entry_price": 0.0,
-    "cooldown_counter": 7,
+    "cooldown_counter": 6,
     "overheated": false
 }
